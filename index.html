@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="המטרות שלי">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>המטרות שלי</title>
+<style>
+:root{--bg:#f4f5f1;--card:#fff;--ink:#17231f;--muted:#748078;--line:#e5e9e3;--green:#27765b;--soft:#e8f1eb;--gold:#b88b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:540px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.04em}.title{font-size:28px;font-weight:750;margin:4px 0}.date{font-size:13px;color:var(--muted)}.pill{background:var(--soft);color:var(--green);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e9ece7;padding:5px;border-radius:14px;margin-bottom:14px}nav button{border:0;background:transparent;color:var(--muted);padding:11px 4px;border-radius:10px;font-size:14px;font-weight:650}nav button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #14251a08}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:36px;font-weight:800;letter-spacing:-1px}.progress{height:9px;background:#edf0ec;border-radius:20px;overflow:hidden;margin:12px 0 8px}.progress>i{display:block;height:100%;background:var(--green);border-radius:20px;transition:width .2s}.goal{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.check{width:26px;height:26px;border:1.7px solid #c8d1ca;border-radius:9px;display:grid;place-items:center;flex:none;background:#fff;color:white;font-size:16px}.check.done{background:var(--green);border-color:var(--green)}.goal-name{font-weight:650;flex:1}.goal.done .goal-name{text-decoration:line-through;color:var(--muted)}.icon{width:40px;height:40px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7f8f5;border-radius:14px;padding:14px}.stat b{font-size:24px;display:block;margin-top:4px}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--ink);color:white;font-size:14px;font-weight:700}.btn.secondary{background:#eef1ed;color:var(--ink)}.btn.danger{background:#fff0ee;color:#a34236}.actions{display:flex;gap:8px;flex-wrap:wrap}.chart{display:flex;align-items:end;gap:8px;height:150px;padding-top:16px}.barwrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}.bar{width:100%;max-width:32px;background:#dce8df;border-radius:8px 8px 3px 3px;min-height:2px;position:relative}.bar.today{background:var(--green)}.barlabel,.barval{font-size:11px;color:var(--muted)}.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cell{aspect-ratio:1;border-radius:7px;background:#eef1ed;display:grid;place-items:center;font-size:11px;color:#6d786f}.cell.done{background:#cfe4d5;color:#205e45}.cell.full{background:var(--green);color:white}.cell.today{outline:2px solid var(--gold);outline-offset:1px}.empty{text-align:center;color:var(--muted);padding:20px 4px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">ההרגלים שלך, בקצב שלך</div><div class="title">המטרות שלי</div><div class="date" id="todayDate"></div></div><div class="pill">מעקב אישי</div></header>
+<nav><button class="active" data-tab="today">היום</button><button data-tab="week">שבוע</button><button data-tab="month">חודש</button></nav>
+<section id="today">
+ <div class="card">
+  <div class="row"><div><div class="muted small">אחוז הצלחה יומי</div><div class="big" id="todayPct">0%</div></div><div class="pill" id="doneCount">0 מתוך 3</div></div>
+  <div class="progress"><i id="todayBar" style="width:0%"></i></div>
+  <div class="row small muted"><span id="leftCount">3 מטרות נותרו</span><span>כל מטרה שווה שליש</span></div>
+ </div>
+ <div class="card"><div class="row"><b>המטרות להיום</b><span class="muted small">סמן אחרי שביצעת</span></div><div id="goals"></div></div>
+ <div class="statgrid"><div class="stat"><span class="muted small">רצף מלא</span><b id="streak">0 ימים</b></div><div class="stat"><span class="muted small">ממוצע 7 ימים</span><b id="weekAverage">0%</b></div></div>
+ <div class="card"><div class="row"><b>סיכום היום</b><span class="muted small" id="savedLabel">נשמר אוטומטית</span></div><p class="muted small">הסימונים נשמרים במכשיר הזה באופן אוטומטי. יום חדש מתחיל בחצות.</p><button class="btn secondary" id="clearToday">אפס סימונים להיום</button></div>
+</section>
+<section id="week" class="hidden">
+ <div class="card"><div class="row"><b>השבוע האחרון</b><span class="muted small">אחוז השלמת מטרות בכל יום</span></div><div class="chart" id="weekChart"></div></div>
+ <div class="statgrid"><div class="stat"><span class="muted small">ממוצע שבועי</span><b id="weekAvg">0%</b></div><div class="stat"><span class="muted small">ימים מושלמים</span><b id="perfectDays">0</b></div></div>
+ <div class="card"><b>היסטוריה יומית</b><div id="weekList"></div></div>
+</section>
+<section id="month" class="hidden">
+ <div class="card"><div class="row"><b id="monthTitle">החודש</b><span class="muted small">יומן הצלחות</span></div><div class="monthgrid" id="monthGrid"></div></div>
+ <div class="statgrid"><div class="stat"><span class="muted small">ממוצע חודשי</span><b id="monthAvg">0%</b></div><div class="stat"><span class="muted small">ימים מושלמים</span><b id="monthPerfect">0</b></div></div>
+ <div class="card"><b>סיכום חודשי</b><p class="muted small" id="monthSummary"></p></div>
+</section>
+<footer>הנתונים נשמרים מקומית בדפדפן במכשיר שלך.</footer>
+</main>
+<script>
+const NAMES=[{name:"שיחה",icon:"💬"},{name:"כושר",icon:"🏃"},{name:"לימודים",icon:"📚"}];
+const KEY="my-goals-tracker-v1";
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const dateFrom=k=>new Date(k+"T12:00:00");
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{}}}catch(e){return {days:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function entry(k){return db.days[k]||[false,false,false]}
+function score(k){return Math.round(entry(k).filter(Boolean).length/3*100)}
+function setGoal(i,v){const a=entry(today()).slice();a[i]=v;db.days[today()]=a;save();render()}
+function fmt(k,opt={weekday:"short",day:"numeric",month:"short"}){return new Intl.DateTimeFormat("he-IL",opt).format(dateFrom(k))}
+function lastKeys(n){let a=[];for(let i=n-1;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);a.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}return a}
+function streak(){let n=0,d=new Date();for(let i=0;i<500;i++){let k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;if(score(k)===100)n++;else if(i===0){d.setDate(d.getDate()-1);continue}else break;d.setDate(d.getDate()-1)}return n}
+function avg(keys){return keys.length?Math.round(keys.reduce((s,k)=>s+score(k),0)/keys.length):0}
+function renderToday(){let a=entry(today()),n=a.filter(Boolean).length,p=score(today());document.querySelector("#todayPct").textContent=p+"%";document.querySelector("#todayBar").style.width=p+"%";document.querySelector("#doneCount").textContent=n+" מתוך 3";document.querySelector("#leftCount").textContent=(3-n)+" מטרות נותרו";document.querySelector("#streak").textContent=streak()+" ימים";document.querySelector("#weekAverage").textContent=avg(lastKeys(7))+"%";document.querySelector("#goals").innerHTML=NAMES.map((g,i)=>`<div class="goal ${a[i]?"done":""}" data-i="${i}"><div class="icon">${g.icon}</div><div class="goal-name">${g.name}</div><button class="check ${a[i]?"done":""}" aria-label="סמן ${g.name}">${a[i]?"✓":""}</button></div>`).join("");document.querySelectorAll(".goal").forEach(el=>el.addEventListener("click",()=>{let i=+el.dataset.i;setGoal(i,!entry(today())[i])}))}
+function renderWeek(){let ks=lastKeys(7),labels=ks.map(k=>fmt(k,{weekday:"short"}));document.querySelector("#weekChart").innerHTML=ks.map((k,i)=>`<div class="barwrap"><span class="barval">${score(k)}%</span><div class="bar ${k===today()?"today":""}" style="height:${Math.max(2,score(k))}%"></div><span class="barlabel">${labels[i]}</span></div>`).join("");document.querySelector("#weekAvg").textContent=avg(ks)+"%";document.querySelector("#perfectDays").textContent=ks.filter(k=>score(k)===100).length;document.querySelector("#weekList").innerHTML=ks.slice().reverse().map(k=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${fmt(k,{weekday:"long",day:"numeric",month:"long"})}</span><b>${score(k)}%</b></div>`).join("")}
+function renderMonth(){let now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7;document.querySelector("#monthTitle").textContent=new Intl.DateTimeFormat("he-IL",{month:"long",year:"numeric"}).format(now);let cells=[];for(let i=0;i<offset;i++)cells.push('<div></div>');let ks=[];for(let d=1;d<=days;d++){let k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;ks.push(k);let s=score(k);cells.push(`<div class="cell ${s===100?"full":s>0?"done":""} ${k===today()?"today":""}" title="${s}%">${d}</div>`)}document.querySelector("#monthGrid").innerHTML=cells.join("");document.querySelector("#monthAvg").textContent=avg(ks.filter(k=>k<=today()))+"%";document.querySelector("#monthPerfect").textContent=ks.filter(k=>k<=today()&&score(k)===100).length;document.querySelector("#monthSummary").textContent=`עד היום השלמת בממוצע ${avg(ks.filter(k=>k<=today()))}% מהמטרות היומיות בחודש הזה.`}
+function render(){document.querySelector("#todayDate").textContent=new Intl.DateTimeFormat("he-IL",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());renderToday();renderWeek();renderMonth()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["today","week","month"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))}));
+document.querySelector("#clearToday").addEventListener("click",()=>{if(confirm("לאפס את כל הסימונים של היום?")){db.days[today()]=[false,false,false];save();render()}});
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+render();
+</script>
+</body></html>
